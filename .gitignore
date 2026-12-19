@@ -1,0 +1,14 @@
+node_modules/
+.venv/
+__pycache__/
+_work/
+# private: real homes, and pictures that belong to others
+flat-walkthrough/examples/*
+!flat-walkthrough/examples/2bhk/
+flat-walkthrough/examples/2bhk/page/
+flat-walkthrough/examples/2bhk/blender/
+flat-walkthrough/engine/src/private/
+*.blend
+*.blend1
+*.glb
+.env

@@ -1,0 +1,6 @@
+// Downloads the map around a flat from OpenStreetMap.  node tools/map.mjs <flat.json> [--out osm_map.json] [--metres 650]
+// This sends the flat's position (latitude and longitude) to openstreetmap.org. Ask the user first.
+import fs from 'fs'; import path from 'path'; import { loadFlat } from './lib.mjs';
+const A = process.argv.slice(2), opt = (k, d) => { const i = A.indexOf('--' + k); return i < 0 ? d : A[i + 1] }, F = loadFlat(path.resolve(A[0])), out = path.resolve(opt('out', path.join(path.dirname(path.resolve(A[0])), 'osm_map.json'))), m = +opt('metres', 650);
+if (F.lat == null || F.lon == null) { console.error('The flat file needs lat and lon.'); process.exit(1) } const a = m / 110660, b = m / (111320 * Math.cos(F.lat * Math.PI / 180)), box = [F.lon - b, F.lat - a, F.lon + b, F.lat + a].map(v => v.toFixed(5));
+const r = await fetch(`https://api.openstreetmap.org/api/0.6/map.json?bbox=${box.join(',')}`, { headers: { 'User-Agent': 'flat-walkthrough/1.0' } }); if (!r.ok) { console.error(`The map server answered ${r.status}. With "too many nodes", try --metres 400.`); process.exit(1) } const t = await r.text(), j = JSON.parse(t); fs.writeFileSync(out, t); console.log(`${j.elements.filter(e => e.type == 'way' && e.tags?.building).length} buildings, ${j.elements.filter(e => e.type == 'way' && e.tags?.highway).length} roads\n${out}`);

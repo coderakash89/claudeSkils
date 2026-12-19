@@ -1,0 +1,50 @@
+<div id="app">
+ <div id="stage">
+  <div id="head"><h1>{{title}}</h1><p class="soft">{{subtitle}}</p></div>
+  <div id="light"><div class="seg" id="times" role="group" aria-label="Time of day"><button data-v="morning" aria-pressed="true">Morning</button><button data-v="afternoon" aria-pressed="false">Afternoon</button><button data-v="evening" aria-pressed="false">Evening</button><button data-v="night" aria-pressed="false">Night</button></div><div class="seg" id="tones" role="group" aria-label="Lamps"><button data-v="off" aria-pressed="false">Lamps off</button><button data-v="warm" aria-pressed="true">Warm</button><button data-v="white" aria-pressed="false">White</button></div></div>
+  <div id="views" class="seg" role="group" aria-label="View"><button id="v-orbit" aria-pressed="true">3D</button><button id="v-plan" aria-pressed="false">Plan</button><button id="v-walk" aria-pressed="false">Walk</button></div>
+  <div id="pad" aria-label="Walk controls"><span></span><button id="p-f" aria-label="Forward">↑</button><span></span><button id="p-l" aria-label="Left">←</button><button id="p-b" aria-label="Back">↓</button><button id="p-r" aria-label="Right">→</button></div>
+  <div id="tools"><button id="tour">Full tour</button><button id="lift" aria-pressed="false">Walk in from the lift</button><div class="seg"><button id="undo">Undo</button><button id="redo">Redo</button></div><button id="low" aria-pressed="false">Low walls</button><button id="dims" aria-pressed="true">Room sizes</button><button id="real" aria-pressed="true">Real light</button><span id="hint"></span></div>
+  <div id="room" aria-live="off"><b id="room-n"></b><span id="room-s"></span></div>
+  <button id="tour-v" tabindex="-1" aria-label="Pause the tour"></button>
+  <div id="tour-b" role="dialog" aria-labelledby="tour-h" hidden><h2 id="tour-h"></h2><p id="tour-t"></p><label id="tour-c"><input type="checkbox" id="tour-n" checked> Show room names and sizes</label><div class="two"><button id="tour-go" class="main">Begin</button><button id="tour-x">Leave tour</button></div></div>
+  <div id="msg">Building the flat…</div>
+ </div>
+ <aside>
+  <div role="tablist" aria-label="Design"><button role="tab" id="t-room" aria-selected="true">Rooms</button><button role="tab" id="t-kit" aria-selected="false">Kitchen</button><button role="tab" id="t-furn" aria-selected="false">Furniture</button><button role="tab" id="t-save" aria-selected="false">Save</button></div>
+  <div id="body">
+   <section id="s-room">
+    <label for="where"><b>Room to decorate</b></label><select id="where"></select>
+    <div class="two" style="margin:8px 0 14px"><button id="inside">Step inside</button><button id="up">Look at ceiling</button></div>
+    <div class="seg full" role="group" aria-label="What to change"><button id="u-theme" aria-pressed="true">Theme</button><button id="u-walls" aria-pressed="false">Walls</button><button id="u-ceil" aria-pressed="false">Ceiling</button><button id="u-floor" aria-pressed="false">Floor</button><button id="u-cool" aria-pressed="false">Fan/AC</button></div>
+    <div id="x-theme"><h2>Whole flat</h2><button id="realflat" class="main" style="width:100%">Use the designer finish</button><p class="soft" style="margin-top:8px">{{finish_note}} Room themes still work on top.</p><h2>Kids' rooms</h2><div class="sw three" id="themes"></div><button id="mix" style="width:100%;margin-top:12px">Surprise me: mix a new room</button><h2>For any room</h2><div class="sw three" id="gthemes"></div><p class="soft" style="margin-top:14px">A theme sets walls, ceiling, lights, floor and bed colour together. Change any of them afterwards.</p><button id="clear" style="width:100%">Clear this room's decoration</button></div>
+    <div id="x-walls" hidden><h2>Paint</h2><div class="sw" id="paints"></div><div class="pick"><label for="anyc">Any colour</label><input type="color" id="anyc" value="#f5f2eb"></div>
+     <h2>Marble walls</h2><div class="sw three" id="slabs"></div><h2>Feature wall</h2><select id="fside" aria-label="Which wall"></select><p class="soft" style="margin:8px 0">Or tap a wall in the model to choose its room.</p><div class="two" id="pats"></div><h2>Feature colour</h2><div class="sw" id="fcols"></div><div class="pick"><label for="anyf">Any colour</label><input type="color" id="anyf" value="#a9b79c"></div></div>
+    <div id="x-ceil" hidden><h2>Kids' false ceilings</h2><div class="sw three" id="kceils"></div><h2>False ceilings</h2><div class="sw three" id="ceils"></div><div id="ledbox"><h2>Ceiling light</h2><div class="sw" id="leds"></div></div><p class="soft" style="margin-top:14px">Ceilings show in Walk view. They hang about 16 cm below the slab.</p></div>
+    <div id="x-floor" hidden><h2>Floor</h2><div class="sw" id="floors"></div></div>
+    <div id="x-cool" hidden><p class="soft" id="cool-no">Fans and ACs are not available here. Choose another room.</p><div id="cool-yes"><h2 style="margin-top:18px">Fan</h2><div class="sw three" id="fans"></div><div id="fancolbox"><h2>Fan colour</h2><div class="sw" id="fancol"></div></div><div id="fansidebox"><h2>Fan position</h2><select id="fanside" aria-label="Wall for the fan"></select></div><h2>Air conditioner</h2><div class="sw three" id="acs"></div><div id="acsidebox"><h2>AC position</h2><select id="acside" aria-label="Wall for the AC"></select></div><p class="soft" id="cool-n" style="margin-top:14px"></p></div></div>
+   </section>
+   <section id="s-kit" hidden><h2 id="k-styleh">Kitchen shape</h2><div class="two" id="k-style"></div><div id="k-islb"><h2>Island</h2><div class="two" id="k-isl"><button data-v="on">With island</button><button data-v="off">No island</button></div></div><h2 id="k-dryh">{{utility}}</h2><div class="two" id="k-dry"><button data-v="on">Built-in sink counter</button><button data-v="off">Empty, I add my own</button></div>
+    <h2 id="kp-h">Add pieces</h2><select id="kp-r" aria-label="Where to add"></select><p class="soft" id="kp-n" role="status" style="margin:8px 0 0">Each piece goes against a free wall. You can move, turn, colour or remove it afterwards.</p><div id="kp"></div>
+    <h2>Ready looks</h2><div class="two" id="looks"></div><h2>Lower cabinets</h2><div class="sw" id="k-base"></div><h2>Upper cabinets and tall unit</h2><div class="sw" id="k-top"></div><h2>Countertop</h2><div class="sw" id="k-count"></div><h2>Wall tiles behind the counter</h2><div class="sw" id="k-splash"></div><h2>Handles</h2><div class="sw" id="k-hand"></div></section>
+   <section id="s-furn" hidden>
+    <div id="sel" hidden><h2 id="sel-n"></h2><small id="sel-d"></small><p id="warn"></p>
+     <div class="two"><button id="r-l">Turn left 15°</button><button id="r-r">Turn right 15°</button><button id="r-90">Turn 90°</button><button id="r-f">Mirror</button><button id="i-dup">Duplicate</button><button id="i-del">Remove</button></div><div id="idine"><h2 style="margin:16px 0 8px">Table top</h2><div class="sw" id="d-top"></div><h2 style="margin:16px 0 8px">Chairs</h2><div class="sw" id="d-seat"></div></div><div id="icol"><h2 id="icol-h" style="margin:16px 0 8px">Colour of this piece</h2><div class="sw" id="icols"></div></div><div id="idoor"><h2 style="margin:16px 0 8px">Doors</h2><div class="sw" id="idoors"></div></div><div id="ilight"><h2 style="margin:16px 0 8px">Built-in light</h2><div class="sw" id="ilights"></div></div></div>
+    <h2>Dining table</h2><p class="soft">Tap one to swap the present table and chairs. Table and chairs move together. Then choose the top, chairs and seat colour.</p><div class="sw three" id="dines"></div><p class="soft" id="dine-n" role="status" style="margin-top:8px"></p>
+    <h2>Kitchen and utility</h2><p class="soft">Top cabinets, chimney, fridge, dishwasher, washing machine, marble washing place.</p><div class="row"><button id="kp-go">Add kitchen and utility pieces</button></div>
+    <h2>Room for new furniture</h2><select id="study-r" aria-label="Room for new furniture"></select><p class="soft" id="study-n" role="status" style="margin-top:8px"></p>
+    <h2>Study corner</h2><p class="soft">Table with three drawers, a bookshelf on top with lights, and a chair to match.</p><div class="two" id="study-b"></div>
+    <h2>Cupboards</h2><p class="soft">Choose wood, clear glass, frosted glass or mirror doors after adding one.</p><div class="two" id="cup-b"></div>
+    <h2>Sofa placement</h2><div class="two" id="sofas"></div><p class="soft" id="sofa-n" role="status" style="margin-top:8px"></p>
+    <h2>Sofa fabric</h2><div class="sw" id="fabs"></div>
+    
+    <h2>Add furniture</h2><div class="two" id="adds"></div>
+   </section>
+   <section id="s-save" hidden>
+    <h2>Send it to family</h2><p>Downloads one HTML file with your current design inside. It opens in any browser, without internet.</p><button class="main" id="dl" style="width:100%">Download HTML file</button>
+    <h2>Picture</h2><p>Saves the view you are looking at.</p><button id="png" style="width:100%">Save picture</button>
+    <h2>Start again</h2><p>Puts back the original furniture, paint, ceilings, kitchen and floors. You can undo it.</p><button id="reset" style="width:100%">Reset design</button><p id="note" role="status" style="margin-top:14px"></p>
+    <hr><p class="soft">{{notes}}</p></section>
+  </div>
+ </aside>
+</div>
