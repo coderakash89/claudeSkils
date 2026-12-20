@@ -76,14 +76,14 @@ The test opens the page without a window, visits every room, presses the main bu
 
 Show a few pictures and say: what came from the plan, what was assumed, and that the lobby, the furniture and an example view are only illustrations. The user can now furnish the flat in the page; their changes are kept in their browser, and **Save → Download HTML file** gives them a copy with the design inside.
 
-Publish only after the user says yes: `publish_files` with `index.html`. Artifacts start private; the user shares them. Never put a family's name on a public page without asking.
+Publish only after the user says yes: `publish_files` with `index.html`, and the files in the folder `views` if there is one, under the same paths. Artifacts start private; the user shares them. Never put a family's name on a public page without asking.
 
 ## Later changes
 
 - Walls, doors or sizes change: edit `flat.json`, then steps 4 and 5 again. The design a user saved in the browser stays as long as `key` (or the title) stays the same.
 - To start the page with a design the user made: `build.mjs flat.json --design <their downloaded page>`.
 - A talking tour video: the user records the Full tour with a screen recorder. Voice: Indian English, sales tone, sizes only from the plan.
-- Photoreal pictures, the real window view, own furniture from Blender: use the `blender-walkthrough` skill.
+- Photoreal pictures, a realistic window view for morning, afternoon, evening and night, own furniture from Blender: use the `blender-walkthrough` skill.
 
 ## Limits to tell the user when they matter
 

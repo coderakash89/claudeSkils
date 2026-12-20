@@ -16,7 +16,7 @@ Measure from the printed room sizes, not from the picture. Start in one corner a
 ```jsonc
 {
  "title": "Flat B-904", "subtitle": "2 bedrooms, to scale from the plan", "key": "b904",        // key: name under which a browser keeps the design
- "facing": 102.5,                         // compass direction out of the front: 0 north, 90 east, 180 south
+ "facing": 200,                           // compass direction out of the front: 0 north, 90 east, 180 south
  "lat": 18.5, "lon": 73.8, "tz": 5.5, "floor": 9, "height_above_ground": 28,                     // all optional
  "heights": {"ceiling": 2.74, "door": 2.1, "sill": 0.9, "head": 2.1, "slider": 2.4, "vent_sill": 1.5, "vent_head": 2.1, "rail": 1.06, "parapet": 1.1},   // only the known ones
  "sources": {"rooms": "plan", "walls": "plan", "doors": "plan", "windows": "plan", "kitchen": "plan", "bath": "assumed", "ceiling": "user", "facing": "user"},
@@ -61,11 +61,16 @@ Useful `t`: `sofa two arm coffee rug media tv lamp side plant plantS` · dining 
     "kitchen": {"base": "taupe", "top": "taupe", "count": "taupe", "splash": "taupe", "hand": "black"}, "sofa": "#b9ab97"},
  "entry": {"plate": "Name on the door", "number": "B - 904", "floor": "9"},
  "view": {"picture": "view.jpg", "note": "What the picture is, and its credit."},
- "neighbour_floors": {"1528677459": 9}
+ "neighbour_floors": {"123456789": 9}, "neighbour_colours": {"123456789": ["#c9b79a", "#6b3a22"]},       // map id of a building: floors; wall and accent colour from a photo
+ "site": {"main_road": "Station Road", "floors": 22, "plot": [left, right, back, front],                  // for the realistic view; all optional
+          "blocks": [{"rect": [l, r, b, f], "floors": 22}, {"rect": [l, r, b, f], "from": -3, "to": 60, "colours": ["#cbc8c2"]}]}
 }
 ```
 - marble (`slab`): `panda patagonia smoke forest` · floors: `oak walnut ash grey herring ivory marble slate cream deck stone`
 - cabinets (`base`, `top`): `white cream sage forest navy blue blush grey charcoal red glossw oak walnut taupe` · counter: `taupe granite quartz marble grey terrazzo brown wood` · tiles (`splash`): `none taupe subway green blue marble moroccan terrazzo black` · handles: `black steel brass copper`
+- one picture for each time of day, and a second set for rooms that look out at the back, instead of `picture`:
+  `"view": {"pictures": {"morning": "outside/morning.jpg", "afternoon": …, "evening": …, "night": …}, "rear": {"rooms": ["Kitchen", "Utility"], "pictures": {"morning": "outside/rear-morning.jpg", …}}, "note": "…"}`. Times left out are worked out from the morning picture
+- `site` (used by `blender/outside.py`): `main_road` is the name on the map; `floors` of the own building, for its shadow; `plot` is the project's land; `blocks` are other towers of the project that are not on the map (`floors`), or a plain wall close to the windows (`from`, `to` in metres above the flat's floor)
 - the view picture is a full 360° picture, twice as wide as high; its middle looks straight out of the front
 
 ## Common mistakes

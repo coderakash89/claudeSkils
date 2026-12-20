@@ -1,6 +1,6 @@
 ---
 name: blender-walkthrough
-description: Uses Blender together with the 3D web walkthrough of a flat. Makes the three.js walkthrough page from a builder's existing 3D file (Blender, FBX, GLB, OBJ, USD), puts furniture modelled in Blender into the page, makes photoreal pictures or a photoreal walk video of a flat (with the furniture and themes the client chose in the page), and makes the real window view from a map pin. Use for "create the walkthrough from this Blender file", "photoreal pictures of this flat", "put this Blender sofa in the page", "real view outside the window". For a flat that exists only as a floor plan, start with plan-to-walkthrough.
+description: Uses Blender together with the 3D web walkthrough of a flat. Makes the three.js walkthrough page from a builder's existing 3D file (Blender, FBX, GLB, OBJ, USD), puts furniture modelled in Blender into the page, makes photoreal pictures or a photoreal walk video of a flat (with the furniture and themes the client chose in the page), and makes a realistic window view (morning, afternoon, evening, night) from a map pin. Use for "create the walkthrough from this Blender file", "photoreal pictures of this flat", "put this Blender sofa in the page", "real view outside the window", "make the balcony view look natural". For a flat that exists only as a floor plan, start with plan-to-walkthrough.
 ---
 
 # Blender and the 3D walkthrough
@@ -40,18 +40,43 @@ The pieces appear under Furniture → Add furniture and can be moved, turned and
 
 ## C. The real view outside the windows
 
-Best first: (1) a 360° photo or drone panorama taken at that floor, whose centre looks straight out of the front; put it in as `"view": {"picture": "view.jpg", "note": "…"}`. (2) A view built from the map:
+Best first: (1) a 360° photo or drone panorama taken at that floor, whose centre looks straight out of the front: `"view": {"picture": "view.jpg", "note": "…"}`. Nothing looks more real. (2) The realistic view below, built from the map. Ordinary phone photos from the site cannot replace it, but they show the real colours and heights to copy. (3) Without a pin, the example view stays and the page says that it is not the real view.
 
-Needed in `flat.json`: `lat`, `lon` (from the Google Maps pin), `facing`, `floor` (or `height_above_ground` in metres).
-**Ask first: the next command sends the position of the building to openstreetmap.org.**
+**The realistic view: morning, afternoon, evening and night, and a second set for the kitchen side.** Real road and building positions, seen from the flat's own height, with sunlight worked out by Blender, balconies, plants, shops, trees, traffic and lit windows.
+
+Needed in `flat.json`: `lat`, `lon` (from the Google Maps pin, on the flat's side of the building), `facing`, `floor` (or `height_above_ground` in metres).
+
+1. **Ask first: this command sends the position of the building to openstreetmap.org.**
+   ```
+   node $FW\tools\map.mjs flat.json
+   ```
+2. Small straight pictures out of the front, about 30 seconds each:
+   ```
+   & $BL -b --factory-startup --python-exit-code 3 -P $FW\blender\outside.py -- flat.json osm_map.json outside_test --test --rear 2.0,-1.3
+   ```
+   `--rear u,v` is a point just outside the kitchen or dry balcony; leave it out if no room looks out at the back. Show the pictures to the user and ask: is the main road on the correct side? Which building stands opposite, how many floors, which colours? Is anything new missing?
+3. Put the answers into `flat.json` (see `references\flat-file.md`): `neighbour_floors`, `neighbour_colours`, and `site` with the main road's name, the height of the own building, the project's land, and other towers of the project or a flat close behind the kitchen (`blocks`). The map does not know buildings that are not built yet; take them from the approved layout plan. Test again in a new folder.
+4. Full size, in the background. Finished pictures are kept if the run stops:
+   ```
+   & $BL -b --factory-startup --python-exit-code 3 -P $FW\blender\outside.py -- flat.json osm_map.json outside --rear 2.0,-1.3
+   ```
+   Eight pictures took about 10 minutes each on this laptop. It must stay awake: during sleep the work stands still.
+5. Add them to `flat.json` and build the page again:
+   ```jsonc
+   "view": {"pictures": {"morning": "outside/morning.jpg", "afternoon": "outside/afternoon.jpg", "evening": "outside/evening.jpg", "night": "outside/night.jpg"},
+            "rear": {"rooms": ["Kitchen", "Utility"], "pictures": {"morning": "outside/rear-morning.jpg", …}},
+            "note": "The view outside is an artist's impression made from map data © OpenStreetMap contributors. Building heights and looks are partly estimated."}
+   ```
+   `rooms` are the rooms that look out at the back. The credit is required by the map's licence.
+6. Look out of every window and balcony at all four times. Then publish `index.html` **and every file in the folder `views`**, under the same paths (`views/evening.js`, …). The file `…-3d.html` already holds all of them. A copy the client downloads from the published page falls back to evening and night worked out from the morning picture.
+
+The quick, simple model (one morning picture, about 10 minutes) is still there, and section D uses it behind the photoreal flat:
 ```
-node $FW\tools\map.mjs flat.json
 & $BL -b --factory-startup -P $FW\blender\view.py -- flat.json osm_map.json view --width 4096 --samples 64
 ```
-Open `view\view.jpg`: the middle looks out of the front. Compare it with what the user knows of the place: main road on the correct side, big towers where they should be. Heights of most buildings are estimates; set known ones with `"neighbour_floors": {"<map id>": 9}`. Then add to `flat.json`
-`"view": {"picture": "view/view.jpg", "note": "The view outside is a model made from map data © OpenStreetMap contributors. Building heights are partly estimated."}` and build the page again. The credit line is required by the map's licence. New buildings may be missing; say so.
+It writes `view\view.jpg` and `view\view.blend`.
 
-(3) Without a pin, the example view stays and the page says that it is not the real view.
+Always say what is real (positions from the map) and what is a guess (most heights, colours, trees, cars). The view is a picture: cars do not move, and near things do not shift while walking along the balcony. `lat`, `lon`, the map file and `site` show where a real home is: keep them out of any public place.
 
 ## D. Photoreal pictures and video
 
